@@ -43,7 +43,7 @@ Yalnız senin kullanıcına kurulur, yönetici yetkisi istemez. `--otomatik` otu
 
 ## Nasıl yapıldı
 
-cxx-qt ile QML arayüzü barındıran tek bir Rust programı. Mantık `cekirdek/` içinde ve Qt'ye bağlı değil. KWin pencere listesini ve canlı görüntüleri yalnız masaüstü dosyasında izin isteyen programa verdiği için `qml6` ile çalışan bir betik değil, gerçek bir program.
+cxx-qt ile QML arayüzü barındıran tek bir Rust programı. Mantık `cekirdek/` içinde ve Qt'ye bağlı değil. KWin, pencere listesini ve canlı görüntüleri kimin görebileceğine programa göre karar verdiği için `qml6` ile çalışan bir betik değil, gerçek bir program.
 
 ## Testler
 
@@ -55,4 +55,4 @@ cargo test -p lobby-cekirdek
 
 ## Lisans
 
-MIT
+[GPL-3.0](LICENSE)

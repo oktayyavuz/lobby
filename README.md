@@ -43,7 +43,7 @@ It installs for your user only and never asks for root. `--otomatik` starts it a
 
 ## How it is built
 
-One Rust binary that hosts a QML interface through cxx-qt. The logic lives in `cekirdek/` and has no Qt in it. KWin only hands out the window list and live previews to an executable whose desktop file asks for them, which is why this is a real binary and not a script running under `qml6`.
+One Rust binary that hosts a QML interface through cxx-qt. The logic lives in `cekirdek/` and has no Qt in it. It is a real binary rather than a script under `qml6` because KWin decides per executable who may see the window list and live previews.
 
 ## Tests
 
@@ -55,4 +55,4 @@ cargo test -p lobby-cekirdek
 
 ## License
 
-MIT
+[GPL-3.0](LICENSE)
