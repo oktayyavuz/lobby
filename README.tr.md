@@ -1,6 +1,6 @@
 # Lobby
 
-KDE Plasma 6 (Wayland) için tam ekran başlatıcı. Meta tuşuna basınca açık pencerelerin, uygulamaların, oyunların ve son dosyaların tek ekrana gelir; seçtiğinin görseli arka planı kaplar.
+KDE Plasma 6 (Wayland) için tam ekran ya da pencereli başlatıcı. Meta tuşuna basınca açık pencerelerin, uygulamaların, oyunların ve son dosyaların tek ekrana gelir; seçtiğinin görseli arka planı kaplar.
 
 [English](README.md)
 
@@ -10,6 +10,10 @@ KDE Plasma 6 (Wayland) için tam ekran başlatıcı. Meta tuşuna basınca açı
 - **Tüm uygulamalar:** Tab'a basınca kurulu her şey A'dan Z'ye tek ekranda. Yazmaya başlayınca eşleşenler yanık kalır. Kullanmadıklarını listeden gizleyebilirsin.
 - **Oyunlar:** Steam ve Heroic kitaplıklarını diskten okur; kapak, oynama süresi ve son oynama tarihi görünür. Kurulu olmayanı seçince kurulum sayfası açılır.
 - **Arama:** doğrudan yaz. Uygulamalar ve kısayolları, Sistem Ayarları sayfaları, oyunlar, pencereler ve ev klasöründeki dosya adları. Türkçe harf şart değil: `sarki` yazınca `Şarkı` bulunur.
+- **Pencereli mod:** F11 tam ekranla dock'un üstünde duran küçük kart arasında geçer, seçimin hatırlanır.
+- **İnce ayar:** pencereli modda kalem düğmesi ya da Ctrl+virgül. Kartı sürükleyip taşı, kenarından boyutlandır; sütun, simge ve yazı boyu, saydamlık, köşe, renk ve hangi bölümlerin görüneceği yanındaki panelden ayarlanır.
+- **Üç görünüm:** pencereli kart ızgara, liste ya da vitrin olabilir. Vitrin tam ekrandakinin aynısıdır; Tab bütün uygulamaları açar, yine Tab vitrine döner.
+- **Sistem düğmeleri:** ayarlar, kilitle, uyut, oturumu kapat, yeniden başlat, kapat. Son üçü önce Plasma'nın onay ekranını açar.
 - **Hesap makinesi:** `12,5*4` yazınca sonucu gösterir, Enter kopyalar.
 
 Web araması sonucunu kendin seçmedikçe hiçbir şey internete çıkmaz.
@@ -19,6 +23,7 @@ Web araması sonucunu kendin seçmedikçe hiçbir şey internete çıkmaz.
 | Tuş | |
 |---|---|
 | Meta | aç ya da kapat |
+| F11 | tam ekran ya da pencereli |
 | Oklar, fare tekerleği | gez |
 | Enter | aç |
 | Ctrl+Enter | ikinci düğme (yeni pencere, klasörünü aç, pencereyi kapat…) |
