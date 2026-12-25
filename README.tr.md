@@ -6,7 +6,7 @@ KDE Plasma 6 (Wayland) için tam ekran başlatıcı. Meta tuşuna basınca açı
 
 ## Neler yapıyor
 
-- **Kaldığın yer:** açık pencereler (canlı görüntüyle), kurulu oyunlar ve son dosyalar, son kullandığın sırayla.
+- **İlk ekran:** en çok açtığın uygulamalar, altında oyunlar, açık pencereler (canlı görüntüyle) ve son dosyalar.
 - **Tüm uygulamalar:** Tab'a basınca kurulu her şey A'dan Z'ye tek ekranda. Yazmaya başlayınca eşleşenler yanık kalır. Kullanmadıklarını listeden gizleyebilirsin.
 - **Oyunlar:** Steam ve Heroic kitaplıklarını diskten okur; kapak, oynama süresi ve son oynama tarihi görünür. Kurulu olmayanı seçince kurulum sayfası açılır.
 - **Arama:** doğrudan yaz. Uygulamalar ve kısayolları, Sistem Ayarları sayfaları, oyunlar, pencereler ve ev klasöründeki dosya adları. Türkçe harf şart değil: `sarki` yazınca `Şarkı` bulunur.

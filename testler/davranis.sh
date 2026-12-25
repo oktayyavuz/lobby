@@ -6,6 +6,7 @@ etkin() { qdbus6 org.kde.KWin /KWin org.kde.KWin.queryWindowInfo >/dev/null 2>&1
 "$LOBBY" >"$C/lobby.log" 2>&1 & LP=$!; sleep 1.8
 lobby meta-al; esit "Meta Lobby'de" "ai 1 16777250" "$(kisayol io.github.oktayyavuz.lobby ac)"
 ara() { tus meta; sleep .35; yaz "$1"; sleep .25; }
+tus meta; sleep .5; cek ilk-ekran; tus enter; sleep .4; tus sag; sleep .1; tus asagi enter; sleep .3; esit "ilk sırada uygulamalar, Enter hepsini açar" "kstart --application ornek.isik" "$(son | sed 's/.*-- //')"
 ara "cizim"; tus enter; sleep .3; esit "Türkçe harf yazmadan bulur, Enter açar" "kstart --application ornek.cizim" "$(son | sed 's/.*-- //')"
 ara "boya"; tus ctrl+enter; sleep .3; esit "anahtar kelime ve ikinci iş" "cizim --yeni iki kelime" "$(son | sed 's/.*-- //')"
 ara "yildiz"; tus enter; sleep .3; esit "kurulu oyunu başlatır" "kde-open steam://rungameid/10" "$(son | sed 's/.*-- //')"

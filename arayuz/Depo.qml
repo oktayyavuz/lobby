@@ -46,12 +46,10 @@ QtObject {
 
     function anaRaflar(pencereler) {
         const kullanilan = new Map(uygulamalar.map(u => [u.kimlik, u])), P = pencereler.map(pencere), O = oyunlar.map(oyun), S = sonlar.map(dosya)
-        const kaldigin = [...P.slice(0, 4), ...O.filter(g => g.v.kurulu && g.son > 0).slice(0, 3), ...S.filter(d => d.v.cesit !== "klasor").slice(0, 6)].sort((a, b) => b.son - a.son)
         const sikL = sik.map(k => kullanilan.get(k)).filter(Boolean).map(uygulama)
         const l = [
-            { ad: "Kaldığın yer", l: kaldigin },
             { ad: "Uygulamalar", l: [{ t: "tumu", kimlik: "tumu", ad: "Tüm uygulamalar", meta: uygulamalar.length - gizli.length + " uygulama, A'dan Z'ye", simgeler: uygulamalar.filter(u => !gizli.includes(u.kimlik)).slice(0, 9).map(u => u.simge), kapak: "", genis: "" }, ...sikL] },
-            { ad: "Oyunlar", l: O }, { ad: "Açık pencereler", l: P.length > 4 ? P : [] }, { ad: "Son dosyalar", l: S }
+            { ad: "Oyunlar", l: O }, { ad: "Açık pencereler", l: P }, { ad: "Son dosyalar", l: S }
         ]
         return l.filter(r => r.l.length)
     }

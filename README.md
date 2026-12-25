@@ -1,12 +1,12 @@
 # Lobby
 
-A full-screen launcher for KDE Plasma 6 on Wayland. Press Meta and you get your open windows, apps, games and recent files on one screen, with the artwork of whatever is selected filling the background.
+A full-screen launcher for KDE Plasma 6 on Wayland. Press Meta and you get your apps, games, open windows and recent files on one screen, with the artwork of whatever is selected filling the background.
 
 [Türkçe](README.tr.md)
 
 ## What it does
 
-- **Pick up where you left off:** open windows (live previews), installed games and recent files, sorted by when you last used them.
+- **First screen:** the apps you open most, then games, open windows (live previews) and recent files.
 - **All apps:** press Tab and every installed app fits on one screen, A to Z. Start typing and the matches stay lit. Apps you never use can be hidden from the list.
 - **Games:** reads your Steam and Heroic libraries from disk, with covers, play time and last played date. Games that are not installed open the install page.
 - **Search:** just type. Apps, their actions, System Settings pages, games, windows and file names in your home folder. Turkish letters are optional: `sarki` finds `Şarkı`.
