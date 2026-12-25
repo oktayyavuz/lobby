@@ -11,6 +11,15 @@ QtObject {
     property var sik: []
     property var gizli: []
     property string duvar: ""
+    property bool pencereli: false
+    property var kart: ({})
+    property var kisi: ({ ad: "", resim: "" })
+    // Kapatan üçü Plasma'nın onay ekranını açar, yanlış tıklama bilgisayarı kapatmaz.
+    readonly property var sistemler: [
+        ["ayarlar", "configure", "Sistem Ayarları", "Bilgisayarın ayarları"], ["kilitle", "system-lock-screen", "Kilitle", "Programların açık kalır"],
+        ["uyut", "system-suspend", "Uyut", "Uyandırınca kaldığın yerden sürer"], ["cikis", "system-log-out", "Oturumu kapat", "Önce sorar"],
+        ["yeniden", "system-reboot", "Yeniden başlat", "Önce sorar"], ["kapat", "system-shutdown", "Kapat", "Önce sorar"]
+    ].map(x => ({ t: "sistem", kimlik: x[0], simge: x[1], ad: x[2], meta: x[3], kapak: "", genis: "" }))
     property var kucukler: ({})
     signal ac(string jeton)
     signal kucukGeldi(string kimlik, string resim)
@@ -20,7 +29,11 @@ QtObject {
     readonly property var _simge: ({ resim: "image-x-generic", video: "video-x-generic", ses: "audio-x-generic", belge: "x-office-document", kod: "text-x-script", arsiv: "application-zip", klasor: "folder", proje: "folder-git", diger: "unknown" })
 
     function cagir(i) { return JSON.parse(Arka.cagir(JSON.stringify(i))) }
-    function al(v) { if (!v || v.hata) return; uygulamalar = v.uygulamalar; oyunlar = v.oyunlar; sonlar = v.sonlar; sik = v.sik; gizli = v.gizli; duvar = v.duvar; degisti() }
+    function al(v) { if (!v || v.hata) return; uygulamalar = v.uygulamalar; oyunlar = v.oyunlar; sonlar = v.sonlar; sik = v.sik; gizli = v.gizli; duvar = v.duvar; pencereli = v.pencereli; if (!_kartBekle.running) kart = v.kart ?? {}; kisi = v.kisi; degisti() }
+    // Sürüklerken her adımda diske yazılmasın.
+    property var _kartBekle: Timer { interval: 400; onTriggered: kok.cagir({ k: "kart", deger: kok.kart }) }
+    function kartAyarla(d) { kart = d; _kartBekle.restart() }
+    function kartKaydet() { if (_kartBekle.running) { _kartBekle.stop(); cagir({ k: "kart", deger: kart }) } }
     function adres(y) { return y ? "file://" + y.split("/").map(encodeURIComponent).join("/") : "" }
 
     function zaman(s) {
@@ -57,7 +70,7 @@ QtObject {
         const y = cagir({ k: "ara", s: s, pencereler: pencereler.map(p => ({ kimlik: p.kimlik, ad: p.ad, prog: p.prog })) })
         const P = new Map(pencereler.map(p => [p.kimlik, p])), l = []
         if (y.hesap) l.push({ t: "hesap", kimlik: y.hesap, ad: y.hesap, meta: s.trim() + " =", kapak: "", genis: "" })
-        for (const x of y.sonuclar) l.push(x.t === "uygulama" ? uygulama(x.v) : x.t === "oyun" ? oyun(x.v) : pencere(P.get(x.v.kimlik)))
+        for (const x of y.sonuclar) l.push(x.t === "uygulama" ? uygulama(x.v) : x.t === "oyun" ? oyun(x.v) : x.t === "sistem" ? sistemler.find(y => y.kimlik === x.v.kimlik) : pencere(P.get(x.v.kimlik)))
         const D = y.dosyalar.map(dosya), web = { t: "web", kimlik: s.trim(), ad: "“" + s.trim() + "” ara", meta: "Tarayıcıda Google araması açılır", simge: "internet-web-browser", kapak: "", genis: "" }
         if (l.length) { l.push(web); return [{ ad: "Sonuçlar", l: l }, ...(D.length ? [{ ad: "Dosyalar", l: D }] : [])] }
         return D.length ? [{ ad: "Dosyalar", l: [...D, web] }] : [{ ad: "Bilgisayarında bulunamadı", l: [web] }]
@@ -72,6 +85,7 @@ QtObject {
         case "dosya": return klasor ? [["", "Aç"], ["konsol", "Konsolda aç"], ...(x.v.cesit === "proje" ? [["kod", "VS Code’da aç"]] : [])] : [["", "Aç"], ["klasor", "Klasörünü aç"]]
         case "hesap": return [["", "Sonucu kopyala"]]
         case "web": return [["", "Ara"]]
+        case "sistem": return [["", x.ad]]
         }
         return []
     }

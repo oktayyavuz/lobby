@@ -88,13 +88,15 @@ impl Lobby {
             "ara" => self.ara(m("s"), &i["pencereler"]),
             "calistir" => self.calistir(m("tur"), m("kimlik"), m("eylem"), m("jeton")),
             "gizle" => { kilit(&self.durum).gizle(m("kimlik"), i["deger"] == true); self.hizli(); self.hepsi() }
+            "kip" => { kilit(&self.durum).kip(i["deger"] == true); self.hepsi() }
+            "kart" => { if let Some(k) = i["deger"].as_object() { kilit(&self.durum).kart(k.clone()); } Value::Null }
             "kucuk" => { self.kucuk(m("kimlik")); Value::Null }
             _ => json!({ "hata": "bilinmeyen istek" }),
         }
     }
     fn hepsi(&self) -> Value {
         let (v, d) = (kilit(&self.v), kilit(&self.durum));
-        json!({ "uygulamalar": v.uygulamalar.iter().filter(|u| !u.ayar).collect::<Vec<_>>(), "oyunlar": v.oyunlar, "sonlar": v.sonlar, "sik": v.sik, "duvar": v.duvar, "gizli": d.gizli, "okundu": v.oyunlar_okundu })
+        json!({ "uygulamalar": v.uygulamalar.iter().filter(|u| !u.ayar).collect::<Vec<_>>(), "oyunlar": v.oyunlar, "sonlar": v.sonlar, "sik": v.sik, "duvar": v.duvar, "gizli": d.gizli, "pencereli": d.pencereli, "kart": d.kart, "kisi": kisi(), "okundu": v.oyunlar_okundu })
     }
     fn ara(&self, s: &str, pencereler: &Value) -> Value {
         let (q, zaman) = (ara::sade(s.trim()), simdi());
@@ -114,6 +116,12 @@ impl Lobby {
         for o in &v.oyunlar {
             let p = ara::puan(&ara::sade(&o.ad), &q) as f64;
             if p > 0.0 { l.push((p + if o.kurulu { 45.0 } else { -40.0 }, json!({ "t": "oyun", "v": o }))); }
+        }
+        if q.chars().count() > 1 {
+            for (k, ad, anahtar) in SISTEM {
+                let p = ara::puan(&ara::sade(ad), &q).max(ara::puan(anahtar, &q)) as f64;
+                if p >= 640.0 { l.push((p + 20.0, json!({ "t": "sistem", "v": { "kimlik": k } }))); }
+            }
         }
         for w in pencereler.as_array().into_iter().flatten() {
             let y = |k: &str| ara::sade(w[k].as_str().unwrap_or(""));
@@ -151,6 +159,7 @@ impl Lobby {
                 "kod" => komut("code", [kimlik]),
                 _ => komut("kde-open", [kimlik]),
             }),
+            ("sistem", _) => sistem(kimlik),
             ("web", _) => Some(komut("kde-open", [&format!("https://www.google.com/search?q={}", kimlik.bytes().map(|b| if b.is_ascii_alphanumeric() { (b as char).to_string() } else { format!("%{b:02X}") }).collect::<String>())])),
             _ => None,
         };
@@ -175,6 +184,35 @@ impl Lobby {
     }
 }
 impl Veri { fn puan(&self, d: &Durum, u: &Uygulama, s: i64) -> f64 { self.kullanim.uygulama.get(&u.kimlik).copied().unwrap_or(0.0) + 4.0 * d.puan(&u.kimlik, s) } }
+
+/// Aramada çıkan sistem işleri: kimlik, ad, sadeleştirilmiş öbür sözcükler
+const SISTEM: [(&str, &str, &str); 6] = [
+    ("ayarlar", "Sistem Ayarları", "ayarlar settings"), ("kilitle", "Kilitle", "ekrani kilitle lock"), ("uyut", "Uyut", "uyku moduna al sleep suspend"),
+    ("cikis", "Oturumu kapat", "cikis yap logout"), ("yeniden", "Yeniden başlat", "restart reboot"), ("kapat", "Kapat", "bilgisayari kapat shutdown"),
+];
+/// Oturumu bitirenler Plasma'nın onay ekranını çağırır; o ekran Epilogue da olabilir.
+fn sistem(k: &str) -> Option<Command> {
+    let sor = |y| komut("busctl", ["--user", "call", "org.kde.LogoutPrompt", "/LogoutPrompt", "org.kde.LogoutPrompt", y]);
+    Some(match k {
+        "ayarlar" => komut("systemsettings", [] as [&str; 0]),
+        "hesabim" => komut("systemsettings", ["kcm_users"]),
+        "kilitle" => komut("busctl", ["--user", "call", "org.freedesktop.ScreenSaver", "/ScreenSaver", "org.freedesktop.ScreenSaver", "Lock"]),
+        "uyut" => komut("systemctl", ["suspend"]),
+        "cikis" => sor("promptLogout"), "yeniden" => sor("promptReboot"), "kapat" => sor("promptShutDown"),
+        _ => return None,
+    })
+}
+/// Oturumu açan kişinin adı ve resmi
+fn kisi() -> Value {
+    static K: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    K.get_or_init(|| {
+        let (kul, ev) = (std::env::var("USER").unwrap_or_default(), std::env::var("HOME").unwrap_or_default());
+        let s = std::fs::read_to_string("/etc/passwd").unwrap_or_default();
+        let ad = s.lines().find_map(|l| { let a: Vec<_> = l.split(':').collect(); (a.len() > 4 && a[0] == kul).then(|| a[4].split(',').next().unwrap_or("").to_string()) }).filter(|a| !a.is_empty()).unwrap_or_else(|| kul.clone());
+        let resim = [format!("{ev}/.face.icon"), format!("{ev}/.face"), format!("/var/lib/AccountsService/icons/{kul}")].into_iter().find(|y| Path::new(y).is_file()).unwrap_or_default();
+        json!({ "ad": ad, "resim": resim })
+    }).clone()
+}
 
 /// Açılan program Lobby'nin süreç grubunda kalmasın: Lobby kapanınca o da kapanırdı.
 fn komut<S: AsRef<std::ffi::OsStr>>(ad: &str, arg: impl IntoIterator<Item = S>) -> Command {
